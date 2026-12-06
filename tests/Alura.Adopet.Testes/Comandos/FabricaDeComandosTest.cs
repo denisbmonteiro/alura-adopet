@@ -9,8 +9,10 @@ public class FabricaDeComandosTest
     {
         //Arrange
         string[] args = { "import", "lista.csv" };
+
         //Act
         var comando = ComandosFactory.CriarComando(args);
+
         //Assert
         Assert.IsType<Import>(comando);
     }
@@ -20,8 +22,10 @@ public class FabricaDeComandosTest
     {
         //Arrange
         string[] args = { "list", "lista.csv" };
+
         //Act
         var comando = ComandosFactory.CriarComando(args);
+
         //Assert
         Assert.IsType<List>(comando);
     }
@@ -31,8 +35,10 @@ public class FabricaDeComandosTest
     {
         //Arrange
         string[] args = { "invalid", "lista.csv" };
+
         //Act
         var comando = ComandosFactory.CriarComando(args);
+
         //Assert
         Assert.Null(comando);
     }
@@ -43,6 +49,7 @@ public class FabricaDeComandosTest
         //Arrange
         //Act
         var comando = ComandosFactory.CriarComando(null);
+
         //Assert
         Assert.Null(comando);
     }
@@ -52,9 +59,30 @@ public class FabricaDeComandosTest
     {
         //Arrange
         string[] args = { };
+
         //Act
         var comando = ComandosFactory.CriarComando(args);
+
         //Assert
         Assert.Null(comando);
+    }
+
+    [Theory]
+    [InlineData("import","Import")]
+    [InlineData("import-clientes", "ImportClientes")]
+    [InlineData("show", "Show")]
+    [InlineData("list", "List")]
+    [InlineData("help", "Help")]
+    public void DadoParametroValidoDeveRetornarObjetoNaoNulo(string instrucao, string nomeTipo)
+    {
+        // arrange
+        string[] args = new[] { instrucao, "lista.csv" };
+
+        // act
+        var comando = ComandosFactory.CriarComando(args);
+
+        // assert
+        Assert.NotNull(comando);
+        Assert.Equal(nomeTipo, comando.GetType().Name);
     }
 }
