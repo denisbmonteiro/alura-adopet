@@ -14,4 +14,12 @@ public static class ComandosExtensions
             .FirstOrDefault(t => t.GetCustomAttributes<DocComandoAttribute>()
             .Any(d => d.Instrucao.Equals(instrucao)));
     }
+
+    public static IEnumerable<IComandoFactory?> GetFabricas(this Assembly assembly)
+    {
+        return assembly
+            .GetTypes()
+            .Where(t => !t.IsInterface && t.IsAssignableTo(typeof(IComandoFactory)))
+            .Select(f => Activator.CreateInstance(f) as IComandoFactory);
+    }
 }
