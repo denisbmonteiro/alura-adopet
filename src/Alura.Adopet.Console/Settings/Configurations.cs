@@ -9,6 +9,7 @@ public static class Configurations
         return new ConfigurationBuilder()
             .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appSettings.json", optional: false, reloadOnChange: true)
+            .AddUserSecrets("0ac0e5bc-9e2a-4772-be9b-2fc1f81235ab")
             .Build();
     }
 

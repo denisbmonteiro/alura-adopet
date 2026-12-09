@@ -11,7 +11,7 @@ public class EnvioDeEmail
         var settings = Configurations.MailSetting;
         var smtp = new SmtpClient()
         {
-            Host = settings.Servidor,
+            Host = settings.Servidor ?? string.Empty,
             Port = settings.Porta,
             Credentials = new NetworkCredential(settings.Usuario, settings.Senha),
             EnableSsl = true,
