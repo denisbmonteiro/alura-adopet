@@ -8,7 +8,7 @@ namespace Alura.Adopet.Console.Comandos;
 
 [DocComandoAttribute(instrucao: "import",
     documentacao: "adopet import <ARQUIVO> comando que realiza a importação do arquivo de pets.")]
-public class Import: IComando
+public class Import: IComando, IDepoisDaExecucao
 {
     private readonly IApiService<Pet> clientPet;
     private readonly ILeitorDeArquivos<Pet> leitor;
@@ -18,6 +18,8 @@ public class Import: IComando
         this.clientPet = clientPet;
         this.leitor = leitor;
     }
+
+    public event Action<Result>? DepoisDaExecucao;
 
     public async Task<Result> ExecutarAsync()
     {
@@ -34,11 +36,12 @@ public class Import: IComando
                 await clientPet.CreateAsync(pet);
             }
 
-            return Result.Ok().WithSuccess(new SuccessWithPets(listaDePet,"Importação Realizada com Sucesso!"));
+            var resultado = Result.Ok().WithSuccess(new SuccessWithPets(listaDePet,"Importação Realizada com Sucesso!"));
+            DepoisDaExecucao?.Invoke(resultado);
+            return resultado;
         }
         catch (Exception exception)
         {
-
             return Result.Fail(new Error("Importação falhou!").CausedBy(exception));
         }
     }
