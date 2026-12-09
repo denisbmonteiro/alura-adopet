@@ -8,7 +8,7 @@ namespace Alura.Adopet.Console.Comandos;
 
 [DocComandoAttribute(instrucao: "import",
     documentacao: "adopet import <ARQUIVO> comando que realiza a importação do arquivo de pets.")]
-public class Import: IComando, IDepoisDaExecucao
+public class Import: IComando, IDepoisDaExecucao, ITrabalhoEmProgresso
 {
     private readonly IApiService<Pet> clientPet;
     private readonly ILeitorDeArquivos<Pet> leitor;
@@ -20,6 +20,7 @@ public class Import: IComando, IDepoisDaExecucao
     }
 
     public event Action<Result>? DepoisDaExecucao;
+    public event Action<int, int> ProgressChanged;
 
     public async Task<Result> ExecutarAsync()
     {
@@ -31,12 +32,14 @@ public class Import: IComando, IDepoisDaExecucao
         try
         {
             var listaDePet = leitor.RealizaLeitura();
+            int i=0;
             foreach (var pet in listaDePet)
             {
+                i++;
                 await clientPet.CreateAsync(pet);
+                OnProgressChanged(i,listaDePet.Count());
             }
-
-            var resultado = Result.Ok().WithSuccess(new SuccessWithPets(listaDePet,"Importação Realizada com Sucesso!"));
+            var resultado = Result.Ok().WithSuccess(new SuccessWithPets(listaDePet, "Importação Realizada com Sucesso!"));
             DepoisDaExecucao?.Invoke(resultado);
             return resultado;
         }
@@ -44,5 +47,11 @@ public class Import: IComando, IDepoisDaExecucao
         {
             return Result.Fail(new Error("Importação falhou!").CausedBy(exception));
         }
+    }
+
+    private void OnProgressChanged(int i,int total)
+    {
+        ProgressChanged?.Invoke(i,total);
+        Thread.Sleep(100);
     }
 }
