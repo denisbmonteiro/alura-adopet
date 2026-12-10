@@ -34,8 +34,8 @@ public static class EnvioDeEmail
         {
             var emailService = CriarMailService();
             emailService.SendMailAsync(
-                remetente: "no-reply@adopet.com.br",
-                destinatario: "sistema.adopet@gmail.com",
+                remetente: Configurations.MailSetting.Remetente ?? "",
+                destinatario: Configurations.MailSetting.Destinatario ?? "",
                 titulo: $"[Adopet] { sucesso.Message }",
                 corpo: $"Foram importados { sucesso.Data.Count() } pets."
             );
