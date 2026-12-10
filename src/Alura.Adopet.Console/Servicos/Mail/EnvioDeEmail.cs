@@ -6,9 +6,9 @@ using FluentResults;
 
 namespace Alura.Adopet.Console.Servicos.Mail;
 
-public class EnvioDeEmail
+public static class EnvioDeEmail
 {
-    private IMailService CriarMailService()
+    private static IMailService CriarMailService()
     {
         var settings = Configurations.MailSetting;
         var smtp = new SmtpClient()
@@ -23,7 +23,7 @@ public class EnvioDeEmail
         return new SmtpClientMailService(smtp);
     }
 
-    public void Disparar(Result resultado)
+    public static void Disparar(Result resultado)
     {
         var success = resultado.Successes.FirstOrDefault();
 

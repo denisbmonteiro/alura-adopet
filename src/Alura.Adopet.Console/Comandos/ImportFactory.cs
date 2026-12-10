@@ -19,7 +19,7 @@ public class ImportFactory : IComandoFactory
         var leitorDeArquivos = LeitorDeArquivosFactory.CreatePetFrom(argumentos[1]);
         if (leitorDeArquivos is null) { return null; }
         var import = new Import(httpClientPet, leitorDeArquivos);
-        import.DepoisDaExecucao += new EnvioDeEmail().Disparar;
+        import.DepoisDaExecucao += EnvioDeEmail.Disparar;
         import.ProgressChanged += ProcessaProgresso.ProgressChanged;
         return import;
     }
